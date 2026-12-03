@@ -23,11 +23,11 @@
     if (next === 'light') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', 'dark');
     try { localStorage.setItem('hs-theme', next); } catch (e) {}
     var meta = $('meta[name="theme-color"]'); if (meta) meta.setAttribute('content', next === 'dark' ? '#0b0f14' : '#f5f5f7');
-    if (window.__terrainRecolor) window.__terrainRecolor();
+    if (window.__bgRecolor) window.__bgRecolor();
   });
 
   /* mobile menu */
-  var menuBtn = $('.menu-toggle'), links = $('#nav-links');
+  var menuBtn = $('.menu-toggle'), links = $('.mainnav');
   function closeMenu() { if (!links) return; links.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'Open menu'); }
   if (menuBtn && links) {
     menuBtn.addEventListener('click', function (e) {
@@ -37,6 +37,7 @@
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
     document.addEventListener('click', function (e) { if (!e.target.closest('.nav')) closeMenu(); });
+    links.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(); });
   }
 
   /* reveal on scroll (also works for content inside tabs revealed later) */
@@ -82,6 +83,74 @@
     });
     portrait.addEventListener('pointerleave', function () { portrait.style.setProperty('--ry', '0deg'); portrait.style.setProperty('--rx', '0deg'); });
   }
+
+  /* language menu: open/close, remember choice, keep the #hash */
+  var lang = $('.lang');
+  if (lang) {
+    var lb = $('.lang-btn', lang);
+    lb.addEventListener('click', function (e) { e.stopPropagation(); var o = lang.classList.toggle('open'); lb.setAttribute('aria-expanded', String(o)); });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.lang')) { lang.classList.remove('open'); lb.setAttribute('aria-expanded', 'false'); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { lang.classList.remove('open'); lb.setAttribute('aria-expanded', 'false'); } });
+    $$('.lang-menu a', lang).forEach(function (a) {
+      a.addEventListener('click', function () { try { localStorage.setItem('hs-lang', a.getAttribute('hreflang')); } catch (e) {} if (location.hash) a.href = a.getAttribute('href') + location.hash; });
+    });
+  }
+
+  /* old single-page links (#cv, #data-engineer, …) go to the new pages */
+  var legacyMap = { 'cv': 'cv/', 'experience': 'cv/', 'data-engineer': 'data-engineer/', 'skills': 'data-engineer/', 'about': 'data-engineer/', 'gis-engineer': 'gis-engineer/', 'resources': 'resources/', 'technical-cheat-sheets': 'resources/', 'ai-knowledge-base': 'resources/#faq', 'contact': 'contact/', 'volunteering': 'volunteering/' };
+  if (document.body.hasAttribute('data-home')) {
+    var h = (location.hash || '').slice(1);
+    if (legacyMap[h]) location.replace(legacyMap[h]);
+  }
+
+  /* =========================================================
+     GAME — "Spot the bad data"
+     ========================================================= */
+  $$('[data-game]').forEach(function (g) {
+    var rows = $$('tr.row', g), total = rows.filter(function (r) { return r.hasAttribute('data-bad'); }).length;
+    var timeEl = $('[data-time]', g), foundEl = $('[data-found]', g), log = $('.game-log', g), over = $('.game-over', g);
+    var LIMIT = 60, left = LIMIT, timer = null, found = 0, misses = 0, started = false, t0 = 0;
+    function fmt(tpl, o) { return tpl.replace(/\{(\w+)\}/g, function (_, k) { return o[k] != null ? o[k] : ''; }); }
+    function say(html) { var p = document.createElement('p'); p.innerHTML = html; log.insertBefore(p, log.firstChild); while (log.children.length > 3) log.removeChild(log.lastChild); }
+    function upd() { timeEl.textContent = left + ' s'; foundEl.textContent = found + ' / ' + total; }
+    function start() {
+      if (started) return; started = true; t0 = Date.now();
+      timer = setInterval(function () { left = Math.max(0, LIMIT - Math.round((Date.now() - t0) / 1000)); upd(); if (left <= 0) finish(); }, 250);
+    }
+    function finish() {
+      clearInterval(timer); g.classList.add('done');
+      var secs = Math.min(LIMIT, Math.round((Date.now() - t0) / 1000));
+      $('[data-result]', g).textContent = fmt(g.getAttribute('data-result-tpl'), { found: found, total: total, secs: secs });
+      $('[data-verdict]', g).textContent = g.getAttribute(found === total ? 'data-win' : found >= total - 2 ? 'data-close' : 'data-try');
+      rows.forEach(function (r) { r.tabIndex = -1; });
+      g.setAttribute('data-score', found + '/' + total + ' in ' + secs + ' s');
+      over.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+    }
+    function reset() {
+      clearInterval(timer); left = LIMIT; found = 0; misses = 0; started = false; g.classList.remove('done'); log.innerHTML = '';
+      rows.forEach(function (r) { r.classList.remove('found', 'miss'); r.tabIndex = 0; }); upd();
+    }
+    rows.forEach(function (r) {
+      function hit() {
+        if (g.classList.contains('done') || r.classList.contains('found')) return;
+        start();
+        if (r.hasAttribute('data-bad')) { r.classList.add('found'); found++; say('✓ <b>' + r.getAttribute('data-title') + '</b> ' + r.getAttribute('data-why')); upd(); if (found === total) finish(); }
+        else { misses++; r.classList.remove('miss'); void r.offsetWidth; r.classList.add('miss'); say(g.getAttribute('data-ok')); }
+      }
+      r.addEventListener('click', hit);
+      r.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); hit(); } });
+    });
+    $$('.pick button', g).forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); }); });
+    $('[data-mail]', g).addEventListener('click', function (e) {
+      var topics = $$('.pick button[aria-pressed="true"]', g).map(function (b) { return b.textContent.trim(); });
+      var list = topics.length ? topics.join(', ') : g.getAttribute('data-any');
+      var subject = fmt(g.getAttribute('data-subject'), { topics: list });
+      var body = fmt(g.getAttribute('data-body'), { topics: list, score: g.getAttribute('data-score') || '' });
+      e.currentTarget.href = 'mailto:' + g.getAttribute('data-to') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+    $('[data-replay]', g).addEventListener('click', reset);
+    upd();
+  });
 
   /* =========================================================
      TABS — hash routed (#projects, #data-engineer, #gis-engineer, #cv, #resources, #contact)
@@ -169,7 +238,7 @@
           p.hidden = !match;
           if (match) { shown++; p.classList.add('in'); p.classList.remove('entering'); void p.offsetWidth; if (!reduce) p.classList.add('entering'); }
         });
-        if (status) status.textContent = f === 'all' ? 'Showing all ' + projects.length + ' projects' : 'Showing ' + shown + ' of ' + projects.length + ' projects · ' + chip.childNodes[0].textContent.trim();
+        if (status) status.textContent = (f === 'all' ? status.getAttribute('data-tpl-all') : status.getAttribute('data-tpl') + ' · ' + chip.childNodes[0].textContent.trim()).replace('{n}', projects.length).replace('{k}', shown);
       });
     });
   });
