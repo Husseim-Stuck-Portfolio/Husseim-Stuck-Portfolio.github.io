@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-019QXX9HVP"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-019QXX9HVP');</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f5f7">
+  <link rel="canonical" href="https://husseim-stuck-portfolio.github.io/projects/para-forest-change/">
+  <meta name="description" content="Case study: NDVI change detection on PlanetScope composites for 568 km² of forest in Pará, Brazil, 2021–2023, delivered as a tested Streamlit app with a 3-D globe. By Husseim Stuck, Data Engineer & GIS Engineer.">
+  <meta name="author" content="Husseim Stuck">
+  <meta property="og:title" content="Pará Forest Change Explorer — case study by Husseim Stuck">
+  <meta property="og:description" content="Where did vegetation get less green between 2021 and 2023 in 568 km² of the Brazilian Amazon, and how far can the result be trusted?">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://husseim-stuck-portfolio.github.io/projects/para-forest-change/">
+  <meta property="og:image" content="https://husseim-stuck-portfolio.github.io/projects/para-forest-change/img/cover.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "Pará Forest Change Explorer",
+    "description": "NDVI change detection on annual PlanetScope composites (2021–2023) for 568 km² in Pará, Brazil, with an interactive Streamlit explorer.",
+    "codeRepository": "https://github.com/Husseim-Stuck-Portfolio/TechnicalEvaluation-3-planet-dashboard-app-Solutions-Architect",
+    "programmingLanguage": "Python",
+    "url": "https://para-amazon-forest-change-explorer.streamlit.app",
+    "author": { "@type": "Person", "name": "Husseim Stuck", "url": "https://husseim-stuck-portfolio.github.io/" }
+  }
+  </script>
+  <title>Pará Forest Change Explorer — Case study | Husseim Stuck</title>
+  <script>(function () { var d = document.documentElement; d.classList.remove('no-js'); d.classList.add('js'); try { if (localStorage.getItem('hs-theme') === 'dark') d.setAttribute('data-theme', 'dark'); } catch (e) {} })();</script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="terrain" aria-hidden="true"><div class="aurora"><span></span><span></span><span></span></div><canvas id="terrain"></canvas></div>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="Main">
+      <a href="../../" class="brand" aria-label="Husseim Stuck, home"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M16 3.5c6.9 0 12.5 5.6 12.5 12.5S22.9 28.5 16 28.5 3.5 22.9 3.5 16"/><path d="M16 8c4.4 0 8 3.6 8 8s-3.6 8-8 8-8-3.6-8-8" opacity=".7"/><path d="M16 12.5a3.5 3.5 0 1 1-3.5 3.5" opacity=".5"/><circle cx="16" cy="16" r="1.4" fill="currentColor" stroke="none"/></svg>Husseim Stuck</a>
+      <ul class="nav-links" id="nav-links"><li><a href="../../#projects">Projects</a></li><li><a href="../../#data-engineer">Data Engineer</a></li><li><a href="../../#gis-engineer">GIS Engineer</a></li><li><a href="../../#cv">CV</a></li><li><a href="../../#resources">Resources</a></li><li><a href="../../#contact">Contact</a></li></ul>
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg></button>
+        <a class="btn btn-primary btn-sm" href="../../cv/stuck-husseim-26-github.pdf" download="Husseim-Stuck-CV.pdf" aria-label="Download CV"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"/></svg><span class="nav-cv-label">Download CV</span></a>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <article>
+      <header class="cs-hero wrap">
+        <a class="back" href="../../#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>All projects</a>
+        <p class="featured-kicker reveal" style="margin-bottom:16px"><span class="badge badge-live"><span class="live-dot" aria-hidden="true"></span>Live app</span><span class="badge badge-accent">Case study</span><span>Remote sensing · Data engineering</span></p>
+        <h1 class="reveal">Pará Forest Change Explorer</h1>
+        <p class="lede reveal">Where did vegetation get less green between 2021 and 2023 in a 568 km² area of Pará, Brazil, how large is that area, and how much can the result be trusted? I answered it with PlanetScope imagery, a three-step notebook pipeline and an interactive app that puts every number next to its limits.</p>
+        <div class="cs-cta reveal">
+          <a class="btn btn-primary" href="https://para-amazon-forest-change-explorer.streamlit.app" target="_blank" rel="noopener noreferrer"><span class="live-dot" aria-hidden="true"></span>Open the live app</a>
+          <a class="btn btn-ghost" href="https://github.com/Husseim-Stuck-Portfolio/TechnicalEvaluation-3-planet-dashboard-app-Solutions-Architect" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>Source code</a>
+          <a class="btn btn-ghost" href="#try-it">Try it on this page</a>
+        </div>
+        <figure class="cs-figure reveal">
+          <div class="card featured-media" style="padding:clamp(14px,3vw,36px);border-radius:28px;background:#070d17;overflow:hidden">
+            <span class="glow" aria-hidden="true"></span>
+            <a class="browser" href="https://para-amazon-forest-change-explorer.streamlit.app" target="_blank" rel="noopener noreferrer" style="margin:0;border-radius:14px" aria-label="Open the live app">
+              <span class="browser-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="url"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 9V7A5 5 0 0 0 7 7v2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2ZM9 7a3 3 0 0 1 6 0v2H9Z"/></svg>para-amazon-forest-change-explorer.streamlit.app</span></span>
+              <img src="img/app-overview.webp" width="1389" height="868" alt="The Pará Forest Change Explorer: key numbers above a 3-D globe showing the 2021 composite with red decline patches; sidebar with map layer, change-analysis and patch controls" fetchpriority="high">
+            </a>
+          </div>
+          <figcaption>The app on launch: key numbers, the 3-D globe with the 2021 composite and decline patches, and the sidebar controls.</figcaption>
+        </figure>
+      </header>
+
+      <div class="wrap cs-layout">
+        <aside class="cs-aside">
+          <div class="card cs-facts">
+            <dl>
+              <div><dt>Role</dt><dd>Everything: problem framing, data discovery, pipeline, analysis, app, tests and documentation</dd></div>
+              <div><dt>Context</dt><dd>Technical evaluation for a Solutions Architect role</dd></div>
+              <div><dt>Status</dt><dd>Live on Streamlit Community Cloud</dd></div>
+              <div><dt>Data</dt><dd>PlanetScope ARD surface reflectance (sandbox, CC BY-NC), 2021-01-01 to 2023-12-29; Sentinel-2 L2A for context</dd></div>
+              <div><dt>Built with</dt><dd>Python 3.10+, Planet Data &amp; Stats APIs, Sentinel Hub, Copernicus STAC, NumPy, SciPy, pandas, rasterio, Shapely, Plotly, Matplotlib, Streamlit, pytest</dd></div>
+              <div><dt>Size</dt><dd>3 notebooks · about 4,300 lines of Python · 24 automated tests</dd></div>
+            </dl>
+          </div>
+          <nav class="toc" aria-label="On this page">
+            <p>On this page</p>
+            <ol>
+              <li><a href="#question">The question</a></li>
+              <li><a href="#data">The data</a></li>
+              <li><a href="#pipeline">The pipeline</a></li>
+              <li><a href="#results">What it found</a></li>
+              <li><a href="#app">The app</a></li>
+              <li><a href="#decisions">Decisions worth explaining</a></li>
+              <li><a href="#limits">What it cannot tell you</a></li>
+              <li><a href="#try-it">Try it</a></li>
+              <li><a href="#next">What comes next</a></li>
+            </ol>
+          </nav>
+        </aside>
+
+        <div class="cs-body">
+          <section id="question" class="reveal">
+            <h2>The question</h2>
+            <p>A forest-monitoring analyst wants to know which parts of a forest area in Pará may have lost vegetation between 2021 and 2023, so they can <strong>prioritise places for further investigation</strong>. That one sentence holds three questions: <em>where</em> did vegetation get less green, <em>how large</em> is that area, and <em>how much can the result be trusted</em>.</p>
+            <p>The third one shaped the whole project. A change map is easy to make and easy to over-read, so every number in the app sits next to what it can and cannot prove.</p>
+          </section>
+
+          <section id="data" class="reveal">
+            <h2>The data</h2>
+            <p>The imagery is Planet&rsquo;s analysis-ready PlanetScope surface reflectance (<code>PS_ARD_SR_DAILY</code>) from the sandbox collection: about 300 daily images, 317 GeoTIFFs and more than 12 GB for 2021 to 2023. The Planet Data API finds <strong>76 scenes</strong> over the area; the Sentinel Hub catalogue lists <strong>677 items</strong> for the period.</p>
+            <p>The sandbox data is hosted on Sentinel Hub rather than <code>api.planet.com</code>, so a Planet API key returns a 404 there. Discovery uses the API key; downloading uses a separate OAuth client. Credentials are typed into hidden prompts and never stored in the notebooks.</p>
+          </section>
+
+          <section id="pipeline" class="reveal">
+            <h2>The pipeline</h2>
+            <p>Three notebooks, each with one job and one set of outputs, followed by a precompute step for the app:</p>
+            <div class="arch-flow" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+              <div class="arch-step"><b>1 · Discover</b><span>Search the Planet Data API inside the area of interest; inspect metadata and previews. Writes <code>all_images_values.csv</code>.</span></div>
+              <div class="arch-step"><b>2 · Prepare</b><span>Download red, green, blue and NIR bands plus a valid-pixel mask for every 7th date; build annual per-pixel median composites.</span></div>
+              <div class="arch-step"><b>3 · Analyse</b><span>NDVI per year, change 2023 − 2021, change classes, area, and connected decline patches. Runs fully offline.</span></div>
+              <div class="arch-step"><b>4 · Precompute &amp; serve</b><span>NDVI rasters, previews and counts prepared once into <code>data/processed/</code>; the app only loads and caches.</span></div>
+            </div>
+            <h3>Method in short</h3>
+            <ul class="list">
+              <li><strong>NDVI</strong> = (NIR − Red) / (NIR + Red), from each annual composite.</li>
+              <li><strong>Change</strong> = NDVI 2023 − NDVI 2021, only where both years have data.</li>
+              <li><strong>Classes</strong>: moderate change ≥ 0.10, strong change ≥ 0.20.</li>
+              <li><strong>Patches</strong>: the strong-decline mask is cleaned with a 3 × 3 opening and closing, connected pixels are labelled, and patches of at least 100 pixels (≈ 1 ha) are kept.</li>
+              <li><strong>Composites</strong>: per-pixel median over each period, so clouds and shadows on single dates drop out.</li>
+            </ul>
+          </section>
+
+          <section id="results" class="reveal">
+            <h2>What it found</h2>
+            <p>Mean NDVI is almost unchanged (0.810 → 0.807), so the change is concentrated in a few places rather than spread evenly. <strong>437 ha</strong> show a strong decrease, forming 311 patches; <strong>55</strong> of them are at least 1 ha, the largest about 24 ha.</p>
+            <div style="margin-top:22px"><div class="card compare-card reveal" data-compare>
+  <div class="compare-top">
+    <div><p class="chart-title">Pará, Brazil · 568 km² · drag to compare</p><p class="chart-sub">Annual PlanetScope composites, true colour 2021 on the left</p></div>
+    <div class="seg" role="group" aria-label="Right-hand layer">
+      <button type="button" aria-pressed="true" data-src="img/rgb-2023.webp" data-label="2023 · true colour" data-alt="True-colour PlanetScope composite of the area in 2023" data-legend="">2023 imagery</button>
+      <button type="button" aria-pressed="false" data-src="img/ndvi-change.webp" data-label="NDVI change 2021 → 2023" data-alt="Map of NDVI change between 2021 and 2023" data-legend="change">NDVI change</button>
+      <button type="button" aria-pressed="false" data-src="img/patches.webp" data-label="Decline patches ≥ 1 ha" data-alt="2023 imagery with strong-decline patches outlined in orange" data-legend="">Decline patches</button>
+    </div>
+  </div>
+  <div class="compare" style="max-width:820px">
+    <img src="img/rgb-2021.webp" alt="True-colour PlanetScope composite of the area in 2021" width="1100" height="1100" loading="lazy">
+    <img class="after" src="img/rgb-2023.webp" alt="True-colour PlanetScope composite of the area in 2023" width="1100" height="1100" loading="lazy">
+    <span class="divider"></span>
+    <span class="handle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg></span>
+    <span class="label l">2021 · true colour</span><span class="label r">2023 · true colour</span>
+    <input type="range" min="0" max="100" value="50" step="0.5" aria-label="Slide to compare 2021 with the selected layer">
+  </div>
+  <p class="compare-legend" hidden><span><i style="background:#d64526"></i>NDVI decrease</span><span><i style="background:#f3f4f1;border:1px solid var(--line-strong)"></i>little change</span><span><i style="background:#0a7f6c"></i>NDVI increase</span></p>
+  <p class="credit">Imagery: Planet Labs PBC sandbox data (PS_ARD_SR_DAILY), CC BY-NC 4.0, annual median composites. Rendered from my project's composites.</p>
+</div></div>
+            <div style="margin-top:18px"><div class="two-col">
+  <figure class="card chart-card reveal" style="margin:0">
+    <p class="chart-title">Where vegetation changed, 2021 → 2023</p>
+    <p class="chart-sub">Area per NDVI-change class, hectares. Warm = decline, teal = gain.</p>
+    <div class="dbars" role="img" aria-label="Bar chart: strong decrease 437 ha, moderate decrease 2,599 ha, moderate increase 2,198 ha, strong increase 186 ha. Little change covers 51,341 ha (90.45 percent)."><div class="dbar"><span class="name">Strong decrease</span><span class="track" style="--w:11.8%"><span class="fill" style="--c:var(--warm)" tabindex="0" data-name="Strong decrease (ΔNDVI ≤ −0.20)" data-detail="436.5 ha · 0.77 % of valid pixels<br>44,290 pixels"></span><span class="val">436 ha</span></span></div><div class="dbar"><span class="name">Moderate decrease</span><span class="track" style="--w:70.0%"><span class="fill" style="--c:var(--warm-soft)" tabindex="0" data-name="Moderate decrease (ΔNDVI −0.20 to −0.10)" data-detail="2,598.5 ha · 4.58 % of valid pixels<br>263,666 pixels"></span><span class="val">2,598 ha</span></span></div><div class="dbar"><span class="name">Moderate increase</span><span class="track" style="--w:59.2%"><span class="fill" style="--c:var(--cool-soft)" tabindex="0" data-name="Moderate increase (ΔNDVI 0.10 to 0.20)" data-detail="2,198.0 ha · 3.87 % of valid pixels<br>223,035 pixels"></span><span class="val">2,198 ha</span></span></div><div class="dbar"><span class="name">Strong increase</span><span class="track" style="--w:5.0%"><span class="fill" style="--c:var(--cool)" tabindex="0" data-name="Strong increase (ΔNDVI ≥ 0.20)" data-detail="185.9 ha · 0.33 % of valid pixels<br>18,865 pixels"></span><span class="val">186 ha</span></span></div></div>
+    <p class="chart-note">The other <b>90.45 %</b> (51,341 ha) shows little change and is left off the scale so the four change classes stay readable. Mean NDVI barely moves (0.810 → 0.807): the change is concentrated in a few places.</p>
+  </figure>
+  <div class="card chart-card reveal" style="padding-bottom:18px">
+    <p class="chart-title">Results of the saved run</p>
+    <p class="chart-sub">Share of valid pixels and area per class</p>
+    <table class="data-table" style="margin-top:14px"><thead><tr><th>Class (ΔNDVI)</th><th>Share</th><th>Area (ha)</th></tr></thead><tbody><tr><td><span class="sw" style="background:var(--warm)"></span>Strong decrease <span style="color:var(--ink-3)">(≤ −0.20)</span></td><td>0.77 %</td><td>436.5</td></tr><tr><td><span class="sw" style="background:var(--warm-soft)"></span>Moderate decrease <span style="color:var(--ink-3)">(−0.20 to −0.10)</span></td><td>4.58 %</td><td>2,598.5</td></tr><tr><td><span class="sw" style="background:var(--neutral)"></span>Little change <span style="color:var(--ink-3)">(|Δ| &lt; 0.10)</span></td><td>90.45 %</td><td>51,341.2</td></tr><tr><td><span class="sw" style="background:var(--cool-soft)"></span>Moderate increase <span style="color:var(--ink-3)">(0.10 to 0.20)</span></td><td>3.87 %</td><td>2,198.0</td></tr><tr><td><span class="sw" style="background:var(--cool)"></span>Strong increase <span style="color:var(--ink-3)">(≥ 0.20)</span></td><td>0.33 %</td><td>185.9</td></tr></tbody></table>
+    <p class="chart-note">Strong decline forms 311 patches; 55 are at least 1 ha, the largest about 24 ha.</p>
+  </div>
+</div></div>
+          </section>
+
+          <section id="app" class="reveal">
+            <h2>The app</h2>
+            <p>The explorer opens on the key numbers and a 3-D globe (EOX Sentinel-2 cloudless or Esri basemap) with true-colour, NDVI, change and trajectory layers and clickable decline patches. Six tabs go deeper: composites and image counts, NDVI change, decline patches, a Planet imagery search through the API, Copernicus context, and method and limits. Downloads cover PNG charts, CSV tables and a PDF report.</p>
+            <figure class="reveal"><div class="shot" style="border-radius:14px"><img src="img/app-change-classes.webp" width="1162" height="420" loading="lazy" alt="App: area and share of valid pixels for each NDVI change class"></div><figcaption>The change budget: absolute area and share side by side, so small classes are not exaggerated.</figcaption></figure>
+            <figure class="reveal"><div class="shot" style="border-radius:14px"><img src="img/app-change-maps.webp" width="1162" height="515" loading="lazy" alt="App: NDVI change map and the 2021 to 2023 vegetation trajectory map"></div><figcaption>Change map and three-year trajectory classes, computed from the same composites.</figcaption></figure>
+            <figure class="reveal"><div class="shot" style="border-radius:14px"><img src="img/app-patches.webp" width="1162" height="490" loading="lazy" alt="App: decline patches ranked by area with NDVI before and after and a robustness bar"></div><figcaption>Decline patches ranked by area. Selecting a row flies the globe to the patch; robustness shows how stable it is across thresholds.</figcaption></figure>
+          </section>
+
+          <section id="decisions" class="reveal">
+            <h2>Decisions worth explaining</h2>
+            <h3>Precompute, then load</h3>
+            <p>Heavy raster work runs once. The app reads analysis-ready files, caches them, and sends overlays of at most 1200 px to the browser, which keeps it fast on a free hosting tier.</p>
+            <h3>Server-side counts instead of paging</h3>
+            <p>The Planet Stats API returns exact scene counts for the charts, rather than paging through thousands of search results. Quick-search results are capped and flagged when truncated.</p>
+            <h3>Errors a person can read</h3>
+            <p>HTTP 401, 403, 429 and timeouts become clear messages with retries. An API failure never crashes the app, and the live Planet, Sentinel Hub and Copernicus calls are covered by tests with simulated responses.</p>
+            <h3>Imagery stays behind the API</h3>
+            <p>Thumbnails are fetched per page with the visitor&rsquo;s own key, kept in memory and never written to disk. Typed keys stay in the browser session and are never displayed, saved or logged.</p>
+            <h3>One logic layer, real data only</h3>
+            <p>The app, the scripts and the tests share one package, <code>para_explorer/</code>. There is no synthetic fallback: if the processed data is missing, the app rebuilds it from the composites in about a minute.</p>
+          </section>
+
+          <section id="limits" class="reveal">
+            <h2>What it cannot tell you</h2>
+            <p class="callout"><strong>NDVI change shows areas to investigate. It is not proof of deforestation.</strong> Seasonality, clouds, fire, drought or harvest can also lower NDVI.</p>
+            <ul class="list">
+              <li>The annual composites mix different dates and seasons, so rainfall and phenology can move NDVI. Three annual points give a classification, not a trend.</li>
+              <li>0.10, 0.20 and the 1 ha minimum are analyst choices; the app lets you move the thresholds and shows a sensitivity chart.</li>
+              <li>Dense forest saturates NDVI around 0.8–0.9, so it detects clearing better than degradation inside closed forest.</li>
+              <li>The code that first produced the composites was not saved; the composite step in notebook 2 is a reconstruction (a per-pixel median, which a comparison with the downloaded files supports).</li>
+            </ul>
+          </section>
+
+          <section id="try-it" class="reveal">
+            <h2>Try it</h2>
+            <p>The app runs on Streamlit Community Cloud. If it has been idle it needs a few seconds to wake up.</p>
+            <div class="embed" style="margin-top:20px">
+              <div class="embed-cover" style="background-image:url(img/app-globe.webp)">
+                <div>
+                  <button class="btn btn-primary" type="button" data-embed="https://para-amazon-forest-change-explorer.streamlit.app/?embed=true" data-title="Pará Forest Change Explorer, live app"><span class="live-dot" aria-hidden="true"></span>Load the live app here</button>
+                  <p>Loads only when you click · or <a href="https://para-amazon-forest-change-explorer.streamlit.app" target="_blank" rel="noopener noreferrer" style="color:#fff">open it in a new tab</a></p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="next" class="reveal">
+            <h2>What comes next</h2>
+            <ul class="list">
+              <li>Compare images from the same months, and move from annual composites to monthly or quarterly time series.</li>
+              <li>Add rainfall, drought, fire and burn-scar data to separate likely clearing from seasonal effects.</li>
+              <li>Compare results with official datasets: PRODES, DETER and MapBiomas.</li>
+              <li>Automated alerts for new change patches, scheduled updates and scheduled PDF reports.</li>
+              <li>Field observations or validation points, and confidence scores per patch.</li>
+            </ul>
+          </section>
+
+          <a class="card lift next-project reveal" href="https://github.com/Husseim-Stuck-Portfolio/geospatial-road-network-ml" target="_blank" rel="noopener noreferrer">
+            <span>Next project</span>
+            <b>Geospatial Road Anomaly Detection with Machine Learning</b>
+            <p>Spatial feature extraction and anomaly detection to surface irregularities in road network data.</p>
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div><p><strong>Husseim Stuck</strong> — Data Engineer &amp; GIS Engineer</p><p>Berlin, Germany | <a href="mailto:stuck.husseim+githubio@googlemail.com">stuck.husseim+githubio@googlemail.com</a></p></div>
+        <div class="foot-links"><a href="https://github.com/Husseim-Stuck-Portfolio">GitHub</a><a href="https://www.linkedin.com/in/husseim-stuck/">LinkedIn</a><a href="https://www.xing.com/profile/HusseimStuck_GISEngineeratAppleMaps">XING</a><a href="#main">Back to top ↑</a></div>
+      </div>
+      <p class="foot-note">© <span data-year>2026</span> Husseim Stuck. Built with semantic HTML5, CSS3, and optimized for AI search systems. Background: a live contour map rendered in your browser. Tool logos: Simple Icons (CC0); trademarks belong to their owners.</p>
+    </div>
+  </footer>
+  <div class="toast" id="toast" aria-hidden="true"></div>
+  <script src="../../assets/terrain.js" defer></script>
+  <script src="../../assets/site.js" defer></script>
+</body>
+</html>
