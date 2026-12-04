@@ -695,67 +695,103 @@
   function emo(ch, size, x, y) { ctx.font = Math.round(size) + 'px ' + EMO; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ch, x, y); }
   function drawOb(o, D, now) {
     var def = OB[o.type], t = o.t || 0, y = o.y + (o.fly ? Math.sin(o.bob) * 3 : 0), cx = o.x + o.w / 2, cy = y + o.h / 2, sz = Math.min(o.w, o.h) * 0.98;
-    var still = reduce ? 0 : 1;
+    // obstacles always animate (they are small, in-place loops); reduced motion only calms them
+    var A = reduce ? 0.45 : 1, still = reduce ? 0.6 : 1, tt = t * still, base = o.hit ? 0.45 : 1;
     ctx.fillStyle = D ? 'rgba(0,0,0,.35)' : 'rgba(60,40,140,.12)'; ctx.beginPath(); ctx.ellipse(cx, gy + 3, o.w * (o.fly ? 0.3 : 0.45), o.fly ? 2.5 : 4, 0, 0, 7); ctx.fill();
-    ctx.globalAlpha = o.hit ? 0.45 : 1;
-    var glow = ctx.createRadialGradient(cx, cy, 2, cx, cy, Math.max(o.w, o.h) * 0.75);
+    ctx.globalAlpha = base;
+    var pulse = 1 + 0.12 * Math.sin(tt * 6) * A, gr = Math.max(o.w, o.h) * 0.75 * pulse;
+    var glow = ctx.createRadialGradient(cx, cy, 2, cx, cy, gr);
     glow.addColorStop(0, def.c + (D ? '55' : '66')); glow.addColorStop(1, def.c + '00');
-    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cx, cy, Math.max(o.w, o.h) * 0.75, 0, 7); ctx.fill();
+    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cx, cy, gr, 0, 7); ctx.fill();
     ctx.save(); ctx.translate(cx, cy);
     switch (def.a) {
-      case 'float': ctx.globalAlpha *= 0.7 + 0.3 * Math.sin(t * 5 * still + 1); emo(def.e, sz, 0, Math.sin(t * 3) * 4 * still); break;
-      case 'flutter':
-        for (var i = 0; i < 3; i++) { ctx.save(); ctx.translate((i - 1) * 15, Math.sin(t * 8 * still + i) * 3); ctx.rotate(Math.sin(t * 6 * still + i * 2) * 0.25); emo('📄', 24, 0, 0); ctx.restore(); }
-        ctx.save(); ctx.rotate(-0.25); ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 1.6; ctx.strokeRect(-10, -6, 20, 12); ctx.fillStyle = '#ef4444'; ctx.font = '800 8px ' + SANS; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('AI', 0, 0.5); ctx.restore(); break;
-      case 'flap': ctx.scale(0.7 + 0.3 * Math.abs(Math.sin(t * 10 * still)), 1); emo(def.e, sz, 0, 0); break;
+      case 'float': // the ghost drifts, sways and fades in and out
+        ctx.globalAlpha = base * (0.45 + 0.55 * (0.5 + 0.5 * Math.sin(tt * 4)));
+        ctx.translate(Math.sin(tt * 2.6) * 6 * A, Math.sin(tt * 5) * 7 * A); ctx.rotate(Math.sin(tt * 2.6) * 0.25 * A);
+        emo(def.e, sz * 1.05, 0, 0);
+        ctx.globalAlpha = base * 0.5 * (0.5 + 0.5 * Math.sin(tt * 4 + 1.5)); ctx.font = '800 9px ' + SANS; ctx.fillStyle = '#6d5fd3'; ctx.textAlign = 'center'; ctx.fillText('✓✓', 0, -sz * 0.62); break;
+      case 'flutter': // a pile of AI CVs blowing about
+        for (var i = 0; i < 4; i++) { ctx.save(); ctx.translate((i - 1.5) * 13 + Math.sin(tt * 5 + i) * 4 * A, Math.sin(tt * 9 + i * 1.3) * 6 * A); ctx.rotate(Math.sin(tt * 7 + i * 2) * 0.45 * A); emo('📄', 22, 0, 0); ctx.restore(); }
+        ctx.save(); ctx.rotate(-0.25 + Math.sin(tt * 10) * 0.08 * A); ctx.scale(1 + 0.15 * Math.abs(Math.sin(tt * 5)) * A, 1 + 0.15 * Math.abs(Math.sin(tt * 5)) * A); ctx.fillStyle = '#ef4444'; rrect(ctx, -11, -7, 22, 14, 3); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = '800 9px ' + SANS; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('AI', 0, 0.5); ctx.restore(); break;
+      case 'flap': // a flying envelope with flapping paper wings
+        var wf = Math.sin(tt * 16) * A;
+        ctx.fillStyle = D ? '#c7d2fe' : '#e0e7ff'; ctx.strokeStyle = '#6366f1'; ctx.lineWidth = 1;
+        [-1, 1].forEach(function (sd) { ctx.beginPath(); ctx.moveTo(sd * 6, -2); ctx.lineTo(sd * 24, -10 - wf * 12); ctx.lineTo(sd * 18, 4 - wf * 4); ctx.closePath(); ctx.fill(); ctx.stroke(); });
+        ctx.translate(0, -wf * 2); emo(def.e, sz * 0.95, 0, 0); break;
       case 'flock':
-        ctx.rotate(Math.sin(t * 9 * still) * 0.15); ctx.scale(0.75 + 0.25 * Math.abs(Math.sin(t * 12 * still)), 1); emo('📄', 20, 0, 0);
-        ctx.fillStyle = '#ef4444'; ctx.font = '800 7px ' + SANS; ctx.fillText('AI', 0, 1); break;
-      case 'gallop': ctx.translate(0, -Math.abs(Math.sin(t * 8 * still)) * 5); ctx.rotate(Math.sin(t * 8 * still) * 0.12); emo(def.e, sz, 0, 0); break;
-      case 'flip': ctx.scale(1, 0.25 + 0.75 * Math.abs(Math.cos(t * 3.5 * still))); emo(def.e, sz, 0, 0); break;
-      case 'glitch':
-        var j = still && Math.floor(t * 12) % 4 === 0;
-        ctx.shadowColor = 'rgba(255,0,90,.9)'; ctx.shadowOffsetX = j ? -4 : -1.5; emo(def.e, sz, j ? rf(-2, 2) : 0, 0);
-        ctx.shadowColor = 'rgba(0,220,255,.9)'; ctx.shadowOffsetX = j ? 4 : 1.5; emo(def.e, sz, 0, 0); ctx.shadowColor = 'transparent'; ctx.shadowOffsetX = 0;
-        if (j) { ctx.fillStyle = 'rgba(0,220,255,.5)'; ctx.fillRect(-18, rf(-14, 10), 36, 2); } break;
+        ctx.rotate(Math.sin(tt * 9) * 0.25 * A); ctx.scale(0.6 + 0.4 * Math.abs(Math.sin(tt * 14)), 1); emo('📄', 20, 0, 0);
+        ctx.fillStyle = '#ef4444'; ctx.font = '800 7px ' + SANS; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('AI', 0, 1); break;
+      case 'gallop': // the unicorn job ad prances and sheds sparkles
+        var hop = Math.abs(Math.sin(tt * 9)) * 12 * A;
+        for (var sp = 0; sp < 4; sp++) { var sph = (tt * 1.6 + sp / 4) % 1; ctx.globalAlpha = base * (1 - sph); emo(['✨', '⭐'][sp % 2], 10, 14 + sph * 26, -6 - sp * 6 + Math.sin(sph * 9) * 3); }
+        ctx.globalAlpha = base; ctx.translate(0, -hop); ctx.rotate(Math.sin(tt * 9) * 0.2 * A); emo(def.e, sz, 0, 0); break;
+      case 'flip': // calendar pages tear off one after another
+        var pg = (tt * 1.5) % 1;
+        emo(def.e, sz, 0, 0);
+        ctx.save(); ctx.translate(-6 - pg * 22, -12 - pg * 18 + pg * pg * 30); ctx.rotate(-pg * 4); ctx.globalAlpha = base * (1 - pg);
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 1.2; rrect(ctx, -7, -7, 14, 14, 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#ef4444'; ctx.fillRect(-7, -7, 14, 4); ctx.restore();
+        ctx.font = '800 9px ' + SANS; ctx.fillStyle = '#b91c1c'; ctx.textAlign = 'center'; ctx.globalAlpha = base * (0.6 + 0.4 * Math.sin(tt * 8)); ctx.fillText('18:45?', 0, sz * 0.62); break;
+      case 'glitch': // a face that never quite holds together
+        var j = Math.floor(tt * 10) % 3 === 0, face = Math.floor(tt * 2.2) % 3;
+        ctx.shadowColor = 'rgba(255,0,90,.9)'; ctx.shadowOffsetX = j ? -5 * A : -2; emo(['🎭', '🙂', '🤖'][face], sz, j ? rf(-3, 3) * A : 0, 0);
+        ctx.shadowColor = 'rgba(0,220,255,.9)'; ctx.shadowOffsetX = j ? 5 * A : 2; emo(['🎭', '🙂', '🤖'][face], sz, 0, 0); ctx.shadowColor = 'transparent'; ctx.shadowOffsetX = 0;
+        if (j) { ctx.fillStyle = 'rgba(0,220,255,.55)'; ctx.fillRect(-20, rf(-16, 12), 40, 3); ctx.fillStyle = 'rgba(255,0,90,.45)'; ctx.fillRect(-20, rf(-16, 12), 40, 2); } break;
       case 'laptop':
-        // a laptop that keeps opening and closing: the candidate who reads AI answers off screen
-        var open = 0.5 + 0.5 * Math.sin(t * 3.2 * still), ang = -0.12 - open * 1.65;
-        ctx.fillStyle = D ? '#cbd5e1' : '#64748b'; rrect(ctx, -24, 14, 48, 6, 2); ctx.fill();
-        ctx.fillStyle = D ? '#94a3b8' : '#94a3b8'; ctx.fillRect(-20, 13, 40, 2);
-        ctx.save(); ctx.translate(-22, 14); ctx.rotate(ang);
-        ctx.fillStyle = D ? '#e2e8f0' : '#475569'; rrect(ctx, 0, -3, 40, 4, 1.5); ctx.fill();
-        if (open > 0.35) { ctx.fillStyle = 'rgba(56,189,248,' + (open * 0.9) + ')'; ctx.fillRect(3, 1, 34, 3); }
-        ctx.restore();
-        if (open > 0.55) { ctx.globalAlpha *= (open - 0.55) / 0.45; emo('🤖', 18, 6, -10);
+        // a laptop that snaps open and shut: the candidate reading AI answers off screen
+        var open = Math.min(1, Math.max(0, 0.5 + 0.9 * Math.sin(tt * 5.2))), lh = 34 * open;
+        ctx.fillStyle = D ? '#cbd5e1' : '#64748b'; ctx.beginPath(); ctx.moveTo(-24, 20); ctx.lineTo(24, 20); ctx.lineTo(19, 13); ctx.lineTo(-19, 13); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = D ? '#94a3b8' : '#475569'; ctx.fillRect(-15, 15, 30, 2);
+        if (lh > 1.5) {
+          ctx.fillStyle = D ? '#e2e8f0' : '#334155'; rrect(ctx, -20, 13 - lh, 40, lh, 3); ctx.fill();
+          if (lh > 6) {
+            var sg2 = ctx.createLinearGradient(0, 13 - lh, 0, 13); sg2.addColorStop(0, '#38bdf8'); sg2.addColorStop(1, '#1d4ed8');
+            ctx.fillStyle = sg2; ctx.fillRect(-17, 16 - lh, 34, lh - 5);
+            ctx.save(); ctx.beginPath(); ctx.rect(-17, 16 - lh, 34, lh - 5); ctx.clip();
+            ctx.fillStyle = 'rgba(255,255,255,.75)'; for (var ln2 = 0; ln2 < 4; ln2++) { var lw2 = 8 + ((ln2 * 7 + Math.floor(tt * 6)) % 16); ctx.fillRect(-13, 16 - lh + 4 + ln2 * 6, lw2, 2); }
+            if (open > 0.7) emo('🤖', 13, 9, 16 - lh + 11);
+            ctx.restore();
+          }
+        } else { ctx.fillStyle = D ? '#e2e8f0' : '#334155'; ctx.fillRect(-20, 11, 40, 3); }
+        if (open > 0.6) { ctx.globalAlpha = base * Math.min(1, (open - 0.6) / 0.25);
           var q = T.laptop_q || 'Great question!'; ctx.font = '700 9px ' + SANS; var qw = ctx.measureText(q).width + 12;
-          ctx.fillStyle = D ? '#1e293b' : '#ffffff'; rrect(ctx, 0, -34, qw, 15, 7); ctx.fill(); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1; ctx.stroke();
-          ctx.fillStyle = D ? '#e2e8f0' : '#0f172a'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(q, 6, -26.5); }
+          ctx.fillStyle = D ? '#1e293b' : '#ffffff'; rrect(ctx, -qw / 2 + 8, -40, qw, 15, 7); ctx.fill(); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1; ctx.stroke();
+          ctx.fillStyle = D ? '#e2e8f0' : '#0f172a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(q, 8, -32.5); }
         break;
-      case 'typing':
-        emo(def.e, sz, 0, 0);
-        for (var d = 0; d < 3; d++) { ctx.fillStyle = '#334155'; ctx.globalAlpha = 0.35 + 0.65 * Math.max(0, Math.sin(t * 7 * still - d * 0.8)); ctx.beginPath(); ctx.arc(-6 + d * 6, -2, 1.8, 0, 7); ctx.fill(); }
+      case 'typing': // "quick question" bubble keeps typing and growing
+        var grow = 1 + 0.18 * Math.abs(Math.sin(tt * 3)) * A; ctx.scale(grow, grow); emo(def.e, sz, 0, 0);
+        for (var d = 0; d < 3; d++) { ctx.fillStyle = '#334155'; ctx.globalAlpha = base * (0.25 + 0.75 * Math.max(0, Math.sin(tt * 9 - d * 0.9))); ctx.beginPath(); ctx.arc(-6 + d * 6, -2 - Math.max(0, Math.sin(tt * 9 - d * 0.9)) * 2 * A, 2, 0, 7); ctx.fill(); }
         break;
-      case 'spin': ctx.rotate(t * (o.type === 'freeze' ? 2 : 5) * still); emo(def.e, sz, 0, 0); break;
-      case 'monkeys': emo(['🙈', '🙉', '🙊'][Math.floor(t * 2.5 * still) % 3], sz, 0, 0); break;
+      case 'spin':
+        if (o.type === 'freeze') { // frost spreading, flakes falling
+          for (var fl = 0; fl < 5; fl++) { var fph = (tt * 0.8 + fl / 5) % 1; ctx.globalAlpha = base * (1 - fph); emo('❄', 9, (fl - 2) * 9 + Math.sin(fph * 6 + fl) * 4, -sz * 0.5 + fph * sz * 1.1); }
+          ctx.globalAlpha = base; ctx.rotate(tt * 1.6); ctx.scale(1 + 0.1 * Math.sin(tt * 4) * A, 1 + 0.1 * Math.sin(tt * 4) * A); emo(def.e, sz, 0, 0);
+        } else { ctx.rotate(tt * 7); emo(def.e, sz, 0, 0); }
+        break;
+      case 'monkeys': ctx.translate(0, -Math.abs(Math.sin(tt * 7.5)) * 4 * A); emo(['🙈', '🙉', '🙊'][Math.floor(tt * 4) % 3], sz, 0, 0); break;
       case 'check':
-        emo(def.e, sz, 0, 0); var ok = Math.floor(t * 1.6 * still) % 2 === 0;
-        ctx.font = '900 16px ' + SANS; ctx.fillStyle = ok ? '#10b981' : '#ef4444'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ok ? '✓' : '✗', 14, -14); break;
+        ctx.rotate(Math.sin(tt * 4) * 0.1 * A); emo(def.e, sz, 0, 0); var ok = Math.floor(tt * 3) % 2 === 0;
+        ctx.save(); ctx.translate(14, -14); var cs = 1 + 0.4 * (1 - ((tt * 3) % 1)) * A; ctx.scale(cs, cs);
+        ctx.font = '900 16px ' + SANS; ctx.fillStyle = ok ? '#10b981' : '#ef4444'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ok ? '✓' : '✗', 0, 0); ctx.restore(); break;
       case 'cash':
-        emo(def.e, sz, 0, 0);
-        for (var k = 0; k < 3; k++) { var ph = ((t * 0.9 + k / 3) % 1); ctx.globalAlpha = (1 - ph) * (o.hit ? 0.45 : 1); emo('💵', 11, (k - 1) * 10 + Math.sin(ph * 6 + k) * 3, -14 - ph * 26); }
+        ctx.translate(Math.sin(tt * 14) * 2 * A, 0); emo(def.e, sz, 0, 0);
+        for (var k = 0; k < 4; k++) { var ph = ((tt * 1.4 + k / 4) % 1); ctx.globalAlpha = base * (1 - ph); ctx.save(); ctx.translate((k - 1.5) * 9 + Math.sin(ph * 7 + k) * 5 * A, -12 - ph * 34); ctx.rotate(Math.sin(ph * 8 + k) * 0.6 * A); emo('💵', 12, 0, 0); ctx.restore(); }
         break;
-      case 'lights':
-        emo(def.e, sz * 0.95, 0, 0); ctx.globalAlpha = 0.5 + 0.5 * Math.sin(t * 6 * still); emo('⏰', 14, 15, -24); break;
+      case 'lights': // "flexible" office: alarm clock rattling, windows flicking on
+        emo(def.e, sz * 0.95, 0, 0);
+        for (var wv = 0; wv < 4; wv++) if (Math.floor(tt * 3 + wv * 1.7) % 3 === 0) { ctx.fillStyle = 'rgba(253,224,71,.85)'; ctx.fillRect(-9 + (wv % 2) * 11, -14 + Math.floor(wv / 2) * 11, 6, 5); }
+        ctx.save(); ctx.translate(16, -26); ctx.rotate(Math.sin(tt * 30) * 0.3 * A); emo('⏰', 16, 0, 0); ctx.restore(); break;
       case 'ring':
-        ctx.translate(0, -10); ctx.rotate(Math.sin(t * 16 * still) * 0.35); emo(def.e, sz, 0, 10);
-        ctx.rotate(-Math.sin(t * 16 * still) * 0.35); ctx.font = '800 9px ' + SANS; ctx.fillStyle = '#ef4444'; ctx.textAlign = 'center'; ctx.fillText('+' + (30 + Math.floor(t * 9) % 70), 16, -6); break;
+        ctx.translate(0, -10); ctx.rotate(Math.sin(tt * 18) * 0.45 * A); emo(def.e, sz, 0, 10);
+        ctx.rotate(-Math.sin(tt * 18) * 0.45 * A);
+        for (var rr2 = 0; rr2 < 2; rr2++) { var rp = (tt * 1.8 + rr2 / 2) % 1; ctx.globalAlpha = base * (1 - rp); ctx.strokeStyle = '#ff965c'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 10, 12 + rp * 16, -2.4, -0.7); ctx.stroke(); }
+        ctx.globalAlpha = base; ctx.font = '800 9px ' + SANS; ctx.fillStyle = '#ef4444'; ctx.textAlign = 'center'; ctx.fillText('+' + (30 + Math.floor(tt * 12) % 70), 18, -6); break;
       default: emo(def.e, sz, 0, 0);
     }
     ctx.restore();
     ctx.globalAlpha = o.hit ? 0.45 : 1;
     if (!o.nolab) {
-      var lab = T['o_' + o.type]; ctx.font = '700 11px ' + SANS; var lw = ctx.measureText(lab).width + 14, ly = y - (def.a === 'laptop' ? 40 : 22);
+      var lab = T['o_' + o.type]; ctx.font = '700 11px ' + SANS; var lw = ctx.measureText(lab).width + 14, ly = y - (def.a === 'laptop' ? 46 : 22);
       ctx.fillStyle = D ? 'rgba(10,9,24,.92)' : 'rgba(29,22,70,.9)'; rrect(ctx, cx - lw / 2, ly, lw, 16, 8); ctx.fill();
       ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(lab, cx, ly + 8.5);
     }
