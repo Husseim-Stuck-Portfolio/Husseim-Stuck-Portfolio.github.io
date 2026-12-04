@@ -24,99 +24,96 @@
   }
   function rnd(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
 
-  /* ---------------- FLOW MODE ---------------- */
-  var nodes = [], edges = [], out = [], packets = [], staticLayer = null, spawnAt = 0;
-  function bez(e, t) {
-    var u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t;
-    return [a * e.x0 + b * e.x1 + c * e.x2 + d * e.x3, a * e.y0 + b * e.y1 + c * e.y2 + d * e.y3];
-  }
+  /* ---------------- FLOW MODE: plexus network ----------------
+     A diagonal band of points (lower-left → upper-right) joined to their
+     neighbours, coloured purple → blue → teal with a slow hue drift.
+     Small balls travel slowly from node to node. */
+  var nodes = [], adj = [], packets = [], spawnAt = 0, R = 140, T0 = performance.now();
+  function isDark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+  function gauss(r) { var u = 0, v = 0; while (u === 0) u = r(); v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
   function buildFlow() {
-    var r = rnd(20260204), colW = Math.max(150, Math.min(230, W / 7)), cols = Math.ceil(W / colW) + 1;
-    nodes = []; edges = []; out = [];
-    var byCol = [];
-    for (var c = 0; c < cols; c++) {
-      var n = 3 + Math.floor(r() * 4), list = [];
-      for (var i = 0; i < n; i++) {
-        var y = (H * 0.08) + (H * 0.84) * ((i + 0.2 + r() * 0.6) / n);
-        var node = { x: c * colW + (r() - 0.5) * colW * 0.35 + colW * 0.3, y: y, s: r() < 0.18 ? 6 : 4, glow: 0, id: nodes.length, w: Math.min(1, 0.35 + (c * colW) / W) };
-        nodes.push(node); list.push(node); out.push([]);
-      }
-      byCol.push(list);
+    var r = rnd(20261204), n = Math.round(Math.min(330, Math.max(90, (W * H) / 4300)));
+    R = Math.max(90, Math.min(135, W / 11));
+    nodes = [];
+    for (var i = 0; i < n; i++) {
+      var x, y;
+      if (r() < 0.9) {                       // inside the diagonal band
+        var t = r() * 1.1 - 0.05, off = gauss(r) * H * (0.11 + 0.05 * Math.sin(t * 5.3));
+        x = t * W + off * 0.45; y = H * (0.86 - 0.74 * t) + off;
+      } else { x = r() * W; y = r() * H; }     // a few loners, like the reference
+      nodes.push({ bx: x, by: y, x: x, y: y, ph: r() * 6.283, amp: 3 + r() * 7, sp: 0.06 + r() * 0.1, s: r() < 0.12 ? 2.4 : 1.2 + r() * 0.9 });
     }
-    for (c = 0; c < byCol.length - 1; c++) {
-      byCol[c].forEach(function (a) {
-        var next = byCol[c + 1].slice().sort(function (p, q) { return Math.abs(p.y - a.y) - Math.abs(q.y - a.y); });
-        var k = r() < 0.45 ? 2 : 1;
-        for (var j = 0; j < k && j < next.length; j++) {
-          var b = next[j], dx = (b.x - a.x) * 0.5;
-          var e = { a: a, b: b, x0: a.x, y0: a.y, x1: a.x + dx, y1: a.y, x2: b.x - dx, y2: b.y, x3: b.x, y3: b.y };
-          e.len = Math.hypot(b.x - a.x, b.y - a.y) * 1.08; e.w = Math.min(a.w, b.w);
-          edges.push(e); out[a.id].push(e);
-        }
-      });
-    }
-    // static layer: dot grid + edges + nodes
-    staticLayer = document.createElement('canvas');
-    staticLayer.width = canvas.width; staticLayer.height = canvas.height;
-    var s = staticLayer.getContext('2d'); s.setTransform(dpr, 0, 0, dpr, 0, 0);
-    s.fillStyle = colors['bg-line'];
-    for (var gx = 14; gx < W; gx += 28) for (var gy = 14; gy < H; gy += 28) { s.globalAlpha = 0.35 * (0.3 + 0.7 * gx / W); s.fillRect(gx, gy, 1, 1); }
-    s.lineWidth = 1; s.strokeStyle = colors['bg-line'];
-    edges.forEach(function (e) { s.globalAlpha = e.w; s.beginPath(); s.moveTo(e.x0, e.y0); s.bezierCurveTo(e.x1, e.y1, e.x2, e.y2, e.x3, e.y3); s.stroke(); });
-    s.fillStyle = colors['bg-node'];
-    nodes.forEach(function (n) { s.globalAlpha = n.w; roundRect(s, n.x - n.s / 2, n.y - n.s / 2, n.s, n.s, 1.5); s.fill(); });
-    s.globalAlpha = 1;
     packets = [];
   }
-  function roundRect(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  function colorsAt(now) {
+    var k = (now - T0) / 1000, shift = 16 * Math.sin(k / 28) + 8 * Math.sin(k / 11.3), dark = isDark();
+    var L = dark ? 66 : 50, S = dark ? 80 : 72;
+    return { a: 'hsl(' + (282 + shift) + ',' + S + '%,' + L + '%)', b: 'hsl(' + (226 + shift) + ',' + S + '%,' + (L + 4) + '%)', c: 'hsl(' + (162 + shift) + ',' + S + '%,' + (L - 2) + '%)', dark: dark };
+  }
+  function grad(cl) {
+    var g = ctx.createLinearGradient(0, H, W, 0);
+    g.addColorStop(0, cl.a); g.addColorStop(0.5, cl.b); g.addColorStop(1, cl.c); return g;
+  }
   function spawn() {
-    if (!edges.length || packets.length > 12) return;
-    var e = edges[Math.floor(Math.random() * edges.length)];
-    packets.push({ e: e, t: 0, v: 22 + Math.random() * 16, hops: 0, life: 1 });
+    if (nodes.length < 2 || packets.length >= Math.min(26, nodes.length / 5)) return;
+    var a = Math.floor(Math.random() * nodes.length); if (!adj[a] || !adj[a].length) return;
+    var b = adj[a][Math.floor(Math.random() * adj[a].length)];
+    packets.push({ a: a, b: b, t: 0, v: 12 + Math.random() * 12, hops: 0, max: 4 + Math.floor(Math.random() * 6) });
   }
   function drawFlow(now, dt) {
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height);
-    var intro = Math.min(1, (now - born) / INTRO);
-    ctx.globalAlpha = intro; ctx.drawImage(staticLayer, 0, 0); ctx.globalAlpha = 1;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    // cursor: gently light up nearby nodes and their edges
-    if (mouse.on) {
-      ctx.lineWidth = 1; ctx.strokeStyle = colors['bg-packet'];
-      nodes.forEach(function (n) {
-        var d = Math.hypot(n.x - mouse.x, n.y - mouse.y);
-        if (d < 160) {
-          var a = (1 - d / 160) * 0.5;
-          ctx.globalAlpha = a * 0.6;
-          out[n.id].forEach(function (e) { ctx.beginPath(); ctx.moveTo(e.x0, e.y0); ctx.bezierCurveTo(e.x1, e.y1, e.x2, e.y2, e.x3, e.y3); ctx.stroke(); });
-          ctx.globalAlpha = a; ctx.fillStyle = colors['bg-packet']; roundRect(ctx, n.x - 3, n.y - 3, 6, 6, 2); ctx.fill();
-        }
-      });
-      ctx.globalAlpha = 1;
-    }
-    if (!reduce) {
-      if (now > spawnAt) { spawn(); spawnAt = now + 650 + Math.random() * 700; }
-      for (var i = packets.length - 1; i >= 0; i--) {
-        var p = packets[i];
-        p.t += (p.v * dt) / p.e.len;
-        if (p.t >= 1) {
-          p.e.b.glow = 1;
-          var nxt = out[p.e.b.id];
-          if (nxt.length && p.hops < 6 && Math.random() < 0.8) { p.e = nxt[Math.floor(Math.random() * nxt.length)]; p.t = 0; p.hops++; }
-          else { packets.splice(i, 1); continue; }
-        }
-        var pt = bez(p.e, p.t), fade = Math.min(1, p.t * 4, (1 - p.t) * 4 + (p.hops < 6 ? 1 : 0)) * p.e.w;
-        ctx.fillStyle = colors['bg-glow']; ctx.globalAlpha = 0.5 * fade; ctx.beginPath(); ctx.arc(pt[0], pt[1], 5, 0, 6.283); ctx.fill();
-        ctx.fillStyle = colors['bg-packet']; ctx.globalAlpha = 0.75 * fade; ctx.beginPath(); ctx.arc(pt[0], pt[1], 1.6, 0, 6.283); ctx.fill();
+    var k = (now - T0) / 1000, i, j, n = nodes.length;
+    for (i = 0; i < n; i++) { var p = nodes[i]; if (!reduce) { p.x = p.bx + Math.cos(k * p.sp + p.ph) * p.amp; p.y = p.by + Math.sin(k * p.sp * 1.3 + p.ph) * p.amp; } }
+    // neighbours (plexus): link to the closest few within R
+    adj = []; for (i = 0; i < n; i++) adj.push([]);
+    var near = [new Path2D(), new Path2D(), new Path2D()], hot = new Path2D(), R2 = R * R;
+    for (i = 0; i < n; i++) {
+      var cand = [];
+      for (j = i + 1; j < n; j++) { var dx = nodes[j].x - nodes[i].x, dy = nodes[j].y - nodes[i].y, d2 = dx * dx + dy * dy; if (d2 < R2) cand.push([d2, j]); }
+      cand.sort(function (u, v) { return u[0] - v[0]; });
+      for (var c = 0; c < cand.length && c < 5; c++) {
+        j = cand[c][1]; adj[i].push(j); adj[j].push(i);
+        var q = Math.sqrt(cand[c][0]) / R, bucket = q < 0.45 ? 0 : q < 0.75 ? 1 : 2;
+        var mx = (nodes[i].x + nodes[j].x) / 2 - mouse.x, my = (nodes[i].y + nodes[j].y) / 2 - mouse.y;
+        var path = mouse.on && mx * mx + my * my < 170 * 170 ? hot : near[bucket];
+        path.moveTo(nodes[i].x, nodes[i].y); path.lineTo(nodes[j].x, nodes[j].y);
       }
-      nodes.forEach(function (n) {
-        if (n.glow > 0.01) {
-          ctx.globalAlpha = n.glow * 0.45 * n.w; ctx.fillStyle = colors['bg-packet'];
-          roundRect(ctx, n.x - 3.5, n.y - 3.5, 7, 7, 2); ctx.fill();
-          n.glow *= Math.pow(0.25, dt);
-        }
-      });
-      ctx.globalAlpha = 1;
     }
+    var cl = colorsAt(now), g = grad(cl), intro = Math.min(1, (now - born) / INTRO), base = cl.dark ? 0.34 : 0.17;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.lineWidth = 0.8; ctx.strokeStyle = g;
+    [1, 0.62, 0.32].forEach(function (a, b) { ctx.globalAlpha = base * a * intro; ctx.stroke(near[b]); });
+    ctx.globalAlpha = Math.min(1, base * 2.2) * intro; ctx.lineWidth = 1; ctx.stroke(hot);
+    // nodes with a soft glow
+    ctx.fillStyle = g;
+    var glow = new Path2D(), dots = new Path2D();
+    for (i = 0; i < n; i++) {
+      var nd = nodes[i], tw = 1 + 0.25 * Math.sin(k * 1.3 + nd.ph), s = nd.s * tw;
+      if (mouse.on) { var ex = nd.x - mouse.x, ey = nd.y - mouse.y; if (ex * ex + ey * ey < 150 * 150) s *= 1.6; }
+      dots.moveTo(nd.x + s, nd.y); dots.arc(nd.x, nd.y, s, 0, 6.283);
+      glow.moveTo(nd.x + s * 3.2, nd.y); glow.arc(nd.x, nd.y, s * 3.2, 0, 6.283);
+    }
+    ctx.globalAlpha = (cl.dark ? 0.16 : 0.07) * intro; ctx.fill(glow);
+    ctx.globalAlpha = (cl.dark ? 0.95 : 0.5) * intro; ctx.fill(dots);
+    if (cl.dark) { ctx.globalAlpha = 0.55 * intro; ctx.fillStyle = '#ffffff'; for (i = 0; i < n; i += 3) { ctx.beginPath(); ctx.arc(nodes[i].x, nodes[i].y, nodes[i].s * 0.5, 0, 6.283); ctx.fill(); } ctx.fillStyle = g; }
+    // travelling balls
+    if (!reduce) {
+      if (now > spawnAt) { spawn(); spawnAt = now + 380 + Math.random() * 520; }
+      for (i = packets.length - 1; i >= 0; i--) {
+        var pk = packets[i], A = nodes[pk.a], B = nodes[pk.b], len = Math.hypot(B.x - A.x, B.y - A.y) || 1;
+        pk.t += (pk.v * dt) / len;
+        if (pk.t >= 1) {
+          var opts = (adj[pk.b] || []).filter(function (x) { return x !== pk.a; });
+          if (opts.length && pk.hops < pk.max) { pk.a = pk.b; pk.b = opts[Math.floor(Math.random() * opts.length)]; pk.t = 0; pk.hops++; }
+          else { packets.splice(i, 1); continue; }
+          A = nodes[pk.a]; B = nodes[pk.b];
+        }
+        var x = A.x + (B.x - A.x) * pk.t, y = A.y + (B.y - A.y) * pk.t;
+        var fade = (pk.hops === 0 ? Math.min(1, pk.t * 3) : 1) * (pk.hops >= pk.max ? Math.min(1, (1 - pk.t) * 3) : 1) * intro;
+        ctx.fillStyle = g; ctx.globalAlpha = (cl.dark ? 0.35 : 0.22) * fade; ctx.beginPath(); ctx.arc(x, y, 5, 0, 6.283); ctx.fill();
+        ctx.fillStyle = cl.dark ? '#ffffff' : g; ctx.globalAlpha = (cl.dark ? 0.95 : 0.85) * fade; ctx.beginPath(); ctx.arc(x, y, 1.7, 0, 6.283); ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
   }
 
   /* ---------------- CONTOUR MODE (calm) ---------------- */
