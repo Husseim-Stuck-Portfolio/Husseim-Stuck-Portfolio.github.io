@@ -135,12 +135,12 @@
   var cell = 16, cols = 0, rows = 0, field = null, tt = 0, hill = { x: -9999, y: -9999, a: 0 };
   function buildContour() { cell = Math.max(12, Math.min(18, Math.round(W / 110))); cols = Math.ceil(W / cell) + 2; rows = Math.ceil(H / cell) + 2; field = new Float32Array(cols * rows); }
   function drawContour(now, dt) {
-    if (!reduce) tt += dt * 0.025;
-    hill.x += (mouse.x - hill.x) * 0.08; hill.y += (mouse.y - hill.y) * 0.08; hill.a += ((mouse.on ? 1 : 0) - hill.a) * 0.04;
+    if (!reduce) tt += dt * 0.009;  // slow drift: the map should breathe, not swim
+    hill.x += (mouse.x - hill.x) * 0.035; hill.y += (mouse.y - hill.y) * 0.035; hill.a += ((mouse.on ? 1 : 0) - hill.a) * 0.025;
     var s = 0.0019, R2 = 2 * 140 * 140;
     for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) {
       var x = i * cell, y = j * cell, v = noise3(x * s, y * s, tt) * 0.9 + noise3(x * s * 2.3 + 40, y * s * 2.3, tt * 1.3) * 0.3 + (x / W) * 0.5;
-      if (hill.a > 0.01) { var dx = x - hill.x, dy = y - hill.y; v += 0.45 * hill.a * Math.exp(-(dx * dx + dy * dy) / R2); }
+      if (hill.a > 0.01) { var dx = x - hill.x, dy = y - hill.y; v += 0.3 * hill.a * Math.exp(-(dx * dx + dy * dy) / R2); }
       field[j * cols + i] = v;
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
@@ -161,10 +161,12 @@
         path.moveTo(px[0], px[1]); path.lineTo(px[2], px[3]); if (n === 8) { path.moveTo(px[4], px[5]); path.lineTo(px[6], px[7]); }
       }
     }
-    ctx.globalAlpha = Math.min(1, (now - born) / INTRO);
+    var fadeIn = Math.min(1, (now - born) / INTRO);
+    ctx.globalAlpha = fadeIn * 0.6;   // kept faint so the content stays in front
     ctx.lineWidth = 1; ctx.strokeStyle = colors.contour; ctx.stroke(P[0]);
-    ctx.lineWidth = 1.3; ctx.strokeStyle = colors['contour-index']; ctx.stroke(P[1]);
-    ctx.lineWidth = 1.1; ctx.strokeStyle = colors['contour-near']; ctx.stroke(P[2]);
+    ctx.lineWidth = 1.2; ctx.strokeStyle = colors['contour-index']; ctx.stroke(P[1]);
+    ctx.globalAlpha = fadeIn * 0.45;
+    ctx.lineWidth = 1; ctx.strokeStyle = colors['contour-near']; ctx.stroke(P[2]);
     ctx.globalAlpha = 1;
   }
 
