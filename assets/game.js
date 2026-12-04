@@ -21,6 +21,7 @@
   var dstr = function (o) { return day(o.y, o.m, o.d); };
   var addDays = function (o, n) { var x = new Date(Date.UTC(o.y, o.m - 1, o.d) + n * 864e5); return { y: x.getUTCFullYear(), m: x.getUTCMonth() + 1, d: x.getUTCDate() }; };
   var t = function (k, o) { return fmt(T[k] != null ? T[k] : k, o || {}); };
+  var track = function (n, p) { if (window.hsTrack) window.hsTrack(n, p); };
 
   /* ---------------- pools ---------------- */
   var PLACES = [
@@ -216,7 +217,8 @@
   function show(which) { ['start', 'play', 'end'].forEach(function (s) { $('.pr-' + s).hidden = s !== which; }); }
   function start(deckId) {
     S = { deck: deckId, level: 1, inLevel: 0, score: 0, combo: 0, maxCombo: 0, lives: 3, shield: false, recent: [], right: 0, total: 0, caught: 0, shipped: 0 };
-    D = DECKS[deckId]; root.setAttribute('data-deck', deckId);
+    D = DECKS[deckId]; root.setAttribute('data-deck', deckId); S.t0 = Date.now();
+    track('game_start', { game_name: 'pipeline_rush', game_mode: deckId });
     show('play'); sizeFx(); hud(); levelIntro(1);
     parts.length = 0;
     var rt = root.getBoundingClientRect(); if (rt.top < 66 || rt.top > 100) root.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
@@ -270,7 +272,7 @@
     if (c.el) { c.el.classList.add('out', dir > 0 ? 'right' : dir < 0 ? 'left' : 'drop', ok ? 'was-ok' : 'was-bad'); var old = c.el; setTimeout(function () { old.remove(); }, reduce ? 0 : 420); }
     hud();
     if (S.lives <= 0) { card = null; setTimeout(end, reduce ? 0 : 650); return; }
-    if (S.level < 4 && S.inLevel >= SIZE) { S.level++; S.inLevel = 0; card = null; setTimeout(function () { hud(); levelIntro(S.level); }, reduce ? 0 : 500); return; }
+    if (S.level < 4 && S.inLevel >= SIZE) { track('level_up', { level: S.level + 1, character: S.deck, game_name: 'pipeline_rush' }); S.level++; S.inLevel = 0; card = null; setTimeout(function () { hud(); levelIntro(S.level); }, reduce ? 0 : 500); return; }
     setTimeout(deal, reduce ? 0 : 260);
   }
   function rankIdx(s) { var i = 0; RANK_AT.forEach(function (v, k) { if (s >= v) i = k; }); return i; }
@@ -278,6 +280,8 @@
     cancelAnimationFrame(raf); paused = true;
     var b = best(S.deck), isBest = S.score > b; if (isBest) setBest(S.deck, S.score);
     var r = rankIdx(S.score), acc = S.total ? Math.round(100 * S.right / S.total) : 0;
+    track('post_score', { score: S.score, level: S.level, character: S.deck, game_name: 'pipeline_rush' });
+    track('game_end', { game_name: 'pipeline_rush', game_mode: S.deck, score: S.score, level: S.level, accuracy: acc, rank: r + 1, duration_sec: Math.round((Date.now() - S.t0) / 1000) });
     $('[data-v=e-title]').textContent = D.icon + ' ' + T[S.deck + '_name'] + ' · ' + (S.level >= 4 ? T.done : T.over);
     $('[data-v=e-score]').textContent = num(S.score);
     $('[data-v=e-best]').textContent = isBest ? T.newbest : T.best + ': ' + num(Math.max(b, S.score));
@@ -338,8 +342,9 @@
   }
   window.__share = share;
   $('[data-share]').addEventListener('click', function () {
-    var text = fmt(T.share_text, { score: root.getAttribute('data-score'), rank: root.getAttribute('data-rank'), deck: T[S.deck + '_name'], url: location.origin + location.pathname + '#game' });
+    var text = fmt(T.share_text, { score: root.getAttribute('data-score'), rank: root.getAttribute('data-rank'), deck: T[S.deck + '_name'], url: root.getAttribute('data-share-url') || (location.origin + location.pathname) });
     share(text, T.title, function () { toast(T.copied, 'good'); });
+    track('share', { method: navigator.share && window.matchMedia('(pointer: coarse)').matches ? 'native' : 'clipboard', content_type: 'game', item_id: 'pipeline_rush' });
   });
   refreshBests();
   window.__pr = { decide: decide, start: start, state: function () { return { S: S, card: card }; } };

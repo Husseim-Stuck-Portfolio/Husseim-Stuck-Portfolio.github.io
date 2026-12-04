@@ -11,7 +11,7 @@
       tabs.forEach(function (b) { var on = b.getAttribute('data-arc-tab') === id; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
       panels.forEach(function (p) { p.hidden = p.getAttribute('data-arc-panel') !== id; });
       document.dispatchEvent(new CustomEvent('arcade:switch', { detail: id }));
-      if (write) try { history.replaceState(null, '', id === 'rr' ? '#run' : '#game'); } catch (e) {}
+      if (write && window.hsTrack) window.hsTrack('select_content', { content_type: 'game_tab', item_id: id === 'rr' ? 'recruiter_run' : 'pipeline_rush' });
     };
     tabs.forEach(function (b) {
       b.addEventListener('click', function () { sel(b.getAttribute('data-arc-tab'), true); });
@@ -34,6 +34,7 @@
   var rf = function (a, b) { return a + Math.random() * (b - a); };
   var EMO = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
   var SANS = 'Inter, "Helvetica Neue", system-ui, sans-serif';
+  var track = function (n, p) { if (window.hsTrack) window.hsTrack(n, p); };
 
   var PERS = {
     tia: { emoji: '👩🏽‍💻', body: '#7c5cff', hair: '#2b1d14', skin: '#c98e62', jumps: 2, mult: 1, lives: 3, pw: 1 },
@@ -91,6 +92,7 @@
       obs: [], items: [], parts: [], nextOb: 700, nextItem: 520, nextPw: rf(9, 13), banner: null, ms: [0.25, 0.5, 0.75], fin: null, won: false, scroll: 0 };
     keys = {};
     R.setAttribute('data-persona', pid);
+    track('game_start', { game_name: 'recruiter_run', game_mode: pid });
     $('[data-v=rr-who]').textContent = p.emoji + ' ' + T['p_' + pid];
     show('play'); size(); S.k = Math.min(1, Wd / 760); S.goal = GOAL * S.k; hud(true);
     var rt = R.getBoundingClientRect(); if (rt.top < 66 || rt.top > 100) R.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
@@ -418,6 +420,8 @@
     running = false; cancelAnimationFrame(raf);
     var b = best(S.pid), isBest = S.score > b; if (isBest) setBest(S.pid, S.score);
     var r = rankIdx(S.score), secs = Math.round(S.t);
+    track('post_score', { score: Math.round(S.score), level: Math.round(progress() * 100), character: S.pid, game_name: 'recruiter_run' });
+    track('game_end', { game_name: 'recruiter_run', game_mode: S.pid, score: Math.round(S.score), won: S.won ? 1 : 0, hits: S.hits, rank: r + 1, duration_sec: secs });
     $('[data-v=rr-e-title]').textContent = S.won ? T.win_t : T.lose_t;
     $('[data-v=rr-e-sub]').textContent = S.won ? fmt(T.win_d, { s: secs }) : T.lose_d;
     $('[data-v=rr-e-score]').textContent = num(S.score);
@@ -446,8 +450,9 @@
     e.currentTarget.href = 'mailto:' + R.getAttribute('data-to') + '?subject=' + encodeURIComponent(fmt(T.subject, o)) + '&body=' + encodeURIComponent(fmt(T.body, o));
   });
   $('[data-rr-share]').addEventListener('click', function () {
-    var text = fmt(S.won ? T.share_win : T.share_lose, { score: R.getAttribute('data-score'), rank: R.getAttribute('data-rank'), persona: T['p_' + S.pid], s: Math.round(S.t), url: location.origin + location.pathname + '#run' });
+    var text = fmt(S.won ? T.share_win : T.share_lose, { score: R.getAttribute('data-score'), rank: R.getAttribute('data-rank'), persona: T['p_' + S.pid], s: Math.round(S.t), url: R.getAttribute('data-share-url') || (location.origin + location.pathname) });
     var done = function () { toast(T.copied, 'good'); };
+    track('share', { method: navigator.share && window.matchMedia('(pointer: coarse)').matches ? 'native' : 'clipboard', content_type: 'game', item_id: 'recruiter_run' });
     if (window.__share) window.__share(text, T.title, done);
     else if (navigator.clipboard) navigator.clipboard.writeText(text).then(done);
   });

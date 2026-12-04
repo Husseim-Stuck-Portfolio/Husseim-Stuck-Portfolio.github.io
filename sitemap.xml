@@ -18,7 +18,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/"/>
-    <priority>0.8</priority>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://husseim-stuck-portfolio.github.io/es/</loc>
@@ -28,7 +28,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/"/>
-    <priority>0.8</priority>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://husseim-stuck-portfolio.github.io/fr/</loc>
@@ -38,7 +38,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/"/>
-    <priority>0.8</priority>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://husseim-stuck-portfolio.github.io/data-engineer/</loc>
@@ -48,7 +48,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/data-engineer/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/data-engineer/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/data-engineer/"/>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://husseim-stuck-portfolio.github.io/de/data-engineer/</loc>
@@ -58,7 +58,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/data-engineer/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/data-engineer/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/data-engineer/"/>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://husseim-stuck-portfolio.github.io/es/data-engineer/</loc>
@@ -68,7 +68,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/data-engineer/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/data-engineer/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/data-engineer/"/>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://husseim-stuck-portfolio.github.io/fr/data-engineer/</loc>
@@ -78,7 +78,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/data-engineer/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/data-engineer/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/data-engineer/"/>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://husseim-stuck-portfolio.github.io/gis-engineer/</loc>
@@ -88,7 +88,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/gis-engineer/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/gis-engineer/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/gis-engineer/"/>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://husseim-stuck-portfolio.github.io/de/gis-engineer/</loc>
@@ -98,7 +98,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/gis-engineer/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/gis-engineer/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/gis-engineer/"/>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://husseim-stuck-portfolio.github.io/es/gis-engineer/</loc>
@@ -108,7 +108,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/gis-engineer/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/gis-engineer/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/gis-engineer/"/>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://husseim-stuck-portfolio.github.io/fr/gis-engineer/</loc>
@@ -118,7 +118,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/gis-engineer/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/gis-engineer/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/gis-engineer/"/>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://husseim-stuck-portfolio.github.io/volunteering/</loc>
@@ -128,7 +128,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/volunteering/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/volunteering/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/volunteering/"/>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://husseim-stuck-portfolio.github.io/de/volunteering/</loc>
@@ -138,7 +138,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/volunteering/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/volunteering/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/volunteering/"/>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://husseim-stuck-portfolio.github.io/es/volunteering/</loc>
@@ -148,7 +148,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/volunteering/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/volunteering/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/volunteering/"/>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://husseim-stuck-portfolio.github.io/fr/volunteering/</loc>
@@ -158,7 +158,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/volunteering/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/volunteering/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/volunteering/"/>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://husseim-stuck-portfolio.github.io/cv/</loc>
@@ -208,7 +208,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/resources/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/resources/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/resources/"/>
-    <priority>0.8</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://husseim-stuck-portfolio.github.io/de/resources/</loc>
@@ -218,7 +218,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/resources/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/resources/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/resources/"/>
-    <priority>0.8</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://husseim-stuck-portfolio.github.io/es/resources/</loc>
@@ -228,7 +228,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/resources/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/resources/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/resources/"/>
-    <priority>0.8</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://husseim-stuck-portfolio.github.io/fr/resources/</loc>
@@ -238,7 +238,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/resources/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/resources/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/resources/"/>
-    <priority>0.8</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://husseim-stuck-portfolio.github.io/contact/</loc>
@@ -248,7 +248,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/contact/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/contact/"/>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://husseim-stuck-portfolio.github.io/de/contact/</loc>
@@ -258,7 +258,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/contact/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/contact/"/>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://husseim-stuck-portfolio.github.io/es/contact/</loc>
@@ -268,7 +268,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/contact/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/contact/"/>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://husseim-stuck-portfolio.github.io/fr/contact/</loc>
@@ -278,7 +278,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/contact/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/contact/"/>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://husseim-stuck-portfolio.github.io/projects/para-forest-change/</loc>
@@ -288,7 +288,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/projects/para-forest-change/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/projects/para-forest-change/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/projects/para-forest-change/"/>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://husseim-stuck-portfolio.github.io/de/projects/para-forest-change/</loc>
@@ -298,7 +298,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/projects/para-forest-change/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/projects/para-forest-change/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/projects/para-forest-change/"/>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://husseim-stuck-portfolio.github.io/es/projects/para-forest-change/</loc>
@@ -308,7 +308,7 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/projects/para-forest-change/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/projects/para-forest-change/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/projects/para-forest-change/"/>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://husseim-stuck-portfolio.github.io/fr/projects/para-forest-change/</loc>
@@ -318,6 +318,86 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/projects/para-forest-change/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/projects/para-forest-change/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/projects/para-forest-change/"/>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://husseim-stuck-portfolio.github.io/pipeline-rush/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://husseim-stuck-portfolio.github.io/pipeline-rush/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://husseim-stuck-portfolio.github.io/de/pipeline-rush/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/pipeline-rush/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/pipeline-rush/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/pipeline-rush/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://husseim-stuck-portfolio.github.io/de/pipeline-rush/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://husseim-stuck-portfolio.github.io/pipeline-rush/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://husseim-stuck-portfolio.github.io/de/pipeline-rush/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/pipeline-rush/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/pipeline-rush/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/pipeline-rush/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://husseim-stuck-portfolio.github.io/es/pipeline-rush/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://husseim-stuck-portfolio.github.io/pipeline-rush/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://husseim-stuck-portfolio.github.io/de/pipeline-rush/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/pipeline-rush/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/pipeline-rush/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/pipeline-rush/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://husseim-stuck-portfolio.github.io/fr/pipeline-rush/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://husseim-stuck-portfolio.github.io/pipeline-rush/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://husseim-stuck-portfolio.github.io/de/pipeline-rush/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/pipeline-rush/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/pipeline-rush/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/pipeline-rush/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://husseim-stuck-portfolio.github.io/recruiter-run/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://husseim-stuck-portfolio.github.io/recruiter-run/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://husseim-stuck-portfolio.github.io/de/recruiter-run/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/recruiter-run/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/recruiter-run/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/recruiter-run/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://husseim-stuck-portfolio.github.io/de/recruiter-run/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://husseim-stuck-portfolio.github.io/recruiter-run/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://husseim-stuck-portfolio.github.io/de/recruiter-run/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/recruiter-run/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/recruiter-run/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/recruiter-run/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://husseim-stuck-portfolio.github.io/es/recruiter-run/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://husseim-stuck-portfolio.github.io/recruiter-run/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://husseim-stuck-portfolio.github.io/de/recruiter-run/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/recruiter-run/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/recruiter-run/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/recruiter-run/"/>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://husseim-stuck-portfolio.github.io/fr/recruiter-run/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://husseim-stuck-portfolio.github.io/recruiter-run/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://husseim-stuck-portfolio.github.io/de/recruiter-run/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://husseim-stuck-portfolio.github.io/es/recruiter-run/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://husseim-stuck-portfolio.github.io/fr/recruiter-run/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://husseim-stuck-portfolio.github.io/recruiter-run/"/>
+    <priority>0.6</priority>
   </url>
 </urlset>

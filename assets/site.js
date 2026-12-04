@@ -313,3 +313,16 @@
     });
   });
 })();
+
+/* ---------- analytics: GA4 events (no-op when gtag is blocked) ---------- */
+(function () {
+  window.hsTrack = function (name, params) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (!a) return;
+    var src = a.closest('[data-pr]') ? 'pipeline_rush' : a.closest('[data-rr]') ? 'recruiter_run' : a.closest('footer') ? 'footer' : a.closest('.contact') ? 'contact_card' : 'page';
+    window.hsTrack('generate_lead', { method: 'email', lead_source: src });
+  }, true);
+})();
