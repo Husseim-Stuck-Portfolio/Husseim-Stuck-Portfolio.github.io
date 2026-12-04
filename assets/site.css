@@ -878,6 +878,9 @@ footer a:hover { color: var(--accent); }
 }
 @media (prefers-reduced-motion: reduce) { .rr-ready { animation: none; } }
 
+.rr-promo-sec { padding-top: clamp(40px, 6vw, 72px); }
+.cv-note { margin-top: 12px; font-size: 13.5px; color: var(--ink-3); }
+#contact .section-head { margin-bottom: 22px; }
 @media print {
   .terrain, .site-header, .tabs-shell, .hero, footer, .toast, .cv-actions, .panel:not(#cv) { display: none !important; }
   .panel#cv { display: block !important; }
